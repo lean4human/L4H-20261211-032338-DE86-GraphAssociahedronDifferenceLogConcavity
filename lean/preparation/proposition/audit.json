@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-vertex graph uses the empty partition and the zero-dimensional point convention. The singleton is covered independently of that convention.",
+      "clause": "graph-domain",
+      "conclusion": "Both coefficient conditions concern the same graph and use its full connected component count.",
+      "definitions": "The inclusion-maximal nonempty induced connected vertex sets are the vertex sets of the connected components.",
+      "dependencies": "Mathlib supplies symmetric irreflexive adjacency and induced connectivity. The component count comes from the finite component filter.",
+      "hypotheses": "The graph quantifier permits disconnected graphs and forests, including graphs with isolated vertices.",
+      "nonvacuity": "Both a singleton and a triangle satisfy the graph quantifier. A graph with several components is also included.",
+      "quantifiers": "Lean quantifies over each natural vertex count and every simple graph on its finite vertex type. Every finite simple graph can be relabeled in this type.",
+      "scope_and_credit": "The finite graph scope follows Section 2 and the statement of Conjecture 4.16 by González D’León and Wachs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each singleton carries only weight zero. With zero vertices the carrier consists of the empty partition.",
+      "clause": "weighted-bond-and-minimum",
+      "conclusion": "The carrier and its minimum agree with the paper’s weighted bond poset and its listed bottom element.",
+      "definitions": "Pairwise disjointness and vertex coverage make the blocks a partition. The bottom is the partition into zero-weight singletons.",
+      "dependencies": "The construction uses Mathlib graph induction, connectivity, finite powersets and disjointness.",
+      "hypotheses": "The block size is at most the vertex count. Therefore every permitted weight fits the finite index representation of weights.",
+      "nonvacuity": "The partition into singletons passes the carrier filters for every finite graph because each singleton induces a connected graph.",
+      "quantifiers": "The carrier enumerates all nonempty induced connected vertex sets with all legal weights before taking candidate partitions.",
+      "scope_and_credit": "The carrier, allowable weights and minimum are described in Section 2 on pages 8 and 9 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unchanged block has one child and must preserve its weight. The empty partition refines itself.",
+      "clause": "weighted-refinement",
+      "conclusion": "The relation compares a finer weighted partition below a coarser one and encodes the stated interval of weight differences.",
+      "definitions": "The upper weight is between the sum of child weights and that sum plus the child count less one.",
+      "dependencies": "The child count is positive for every tested block of a valid upper partition. Natural subtraction therefore has the intended value.",
+      "hypotheses": "The compared poset elements are valid partitions. The coverage and disjointness conditions force each nonempty upper block to have a child.",
+      "nonvacuity": "Merging the two singletons of an edge allows either zero or one as the weight of the resulting block.",
+      "quantifiers": "For each lower block the definition requires containment in an upper block. It then tests every upper block against all of its children.",
+      "scope_and_credit": "The two conditions are those in the definition of weighted refinement on page 8 of Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the singleton the bottom is the unique maximal partition and its total weight is zero, yielding the constant one.",
+      "clause": "mobius-polynomial",
+      "conclusion": "Strict chains decrease the number of blocks on each step, so at most the vertex count of recurrence iterations is sufficient. Summands at equal total weights combine into one coefficient.",
+      "definitions": "The iteration assigns one at the bottom and the negative sum over strict predecessors elsewhere. The monomial exponent is the sum of the block weights.",
+      "dependencies": "Equation (2.1) supplies the recurrence, and the text on pages 9 and 10 supplies the maximum filter and polynomial sum.",
+      "hypotheses": "Strict refinement merges blocks because comparison of equal underlying partitions forces the weights to coincide.",
+      "nonvacuity": "Assigning weight zero to each connected component always gives a maximal partition. The empty partition is the analogous case on zero vertices.",
+      "quantifiers": "The sum ranges over maximal weighted partitions, whose underlying blocks are the connected components.",
+      "scope_and_credit": "The input invariant is the Möbius polynomial of González D’León and Wachs in Section 2 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family indexes the whole polytope. At one vertex this gives the sole zero-dimensional face.",
+      "clause": "associahedron-h-polynomial",
+      "conclusion": "A family of size r indexes a nonempty face of codimension r. Grouping the terms by dimension yields the face polynomial of equation (3.14).",
+      "definitions": "Graph nested sets allow comparable tubes and disjoint tubes with no edges between them. The maximal building-set elements are the whole components.",
+      "dependencies": "The face count uses the nested-set description of graph nestohedra. Section 3.4 gives the graph building set and cites Postnikov for nestohedra and the component product.",
+      "hypotheses": "The graph building set contains every nonempty connected induced vertex set. For disjoint tubes, the union of a subfamily is connected only if there is an edge between some pair of its tubes. The allowed pairwise condition therefore gives the nested-set compatibility criterion.",
+      "nonvacuity": "Component coordinate sums are fixed. The component simplices are summands and span the corresponding affine directions, yielding dimension equal to the vertex count minus the component count.",
+      "quantifiers": "The finite sum runs over every compatible family of proper connected subsets, including the empty family.",
+      "scope_and_credit": "González D’León and Wachs define the geometric h-polynomial on pages 17 and 18. Lean presents the equivalent face count by compatible tubes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shared degree bound indexes the whole vector, including the zero polynomial and any zero endpoints.",
+      "clause": "difference-polynomial",
+      "conclusion": "Each indexed coefficient in the displayed difference is the integer coefficient selected by the Lean coefficient operation.",
+      "definitions": "The sign is negative one to the vertex count minus component count and multiplies the Möbius polynomial. The associahedron polynomial is subtracted.",
+      "dependencies": "Proposition 2.4 and Section 3.4 give the input degree bounds. Page 27 already derives palindromicity of their difference.",
+      "hypotheses": "Each component contains a vertex, so subtracting the component count from the vertex count gives the intended dimension.",
+      "nonvacuity": "The singleton coefficient remains in the range even where there is no adjacent triple, and higher-dimensional graphs exercise all the power indices.",
+      "quantifiers": "The coefficient assertions for each graph both use the same signed polynomial difference.",
+      "scope_and_credit": "The displayed difference is the expression in equation (3.17) and Conjecture 4.16 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions zero and one have no interior index. Dimension two has the single interior index one.",
+      "clause": "interior-log-concavity",
+      "conclusion": "The adjacent product is at most the square of the middle coefficient, the direction printed in equation (7.5).",
+      "definitions": "The neighboring indices are obtained by subtracting and adding one. The positive lower bound makes subtraction exact.",
+      "dependencies": "The coefficients are integers, and their products and ordered comparisons agree under the embedding in the reals.",
+      "hypotheses": "The strict upper bound puts the right neighbor at or before the final coefficient index.",
+      "nonvacuity": "A connected three-vertex graph has dimension two and gives a genuine adjacent-triple test.",
+      "quantifiers": "The inequality is required at each positive natural index strictly below the dimension.",
+      "scope_and_credit": "The log-concavity condition comes from equation (7.5) on page 55, cited explicitly in Conjecture 4.16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton has a positive sign factor of one and both input polynomials equal one, so its constant coefficient is zero.",
+      "clause": "strict-positivity",
+      "conclusion": "The strict inequalities form a conjunction with log-concavity. A zero coefficient refutes this universal conjunction.",
+      "definitions": "The comparison concerns the coefficient of the same integer polynomial difference used for log-concavity.",
+      "dependencies": "The first paragraph on page 19 states the path equality using Theorem 3.2 on page 14 and equation (3.16) on page 18. The theorem applies at one vertex, so the sole coefficient is zero.",
+      "hypotheses": "All finite simple graphs are admitted, and the positivity quantifier includes the constant coefficient even at dimension zero.",
+      "nonvacuity": "The log-concavity test has no interior index on the singleton. The positivity test still applies to its constant coefficient.",
+      "quantifiers": "Every natural index up to and including the dimension is subject to strict positivity.",
+      "scope_and_credit": "González D’León and Wachs state the conjecture and the path equality. The paper credits Avila, Carrillo and González D’León for general forest equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "905def0535304b1ece855dc2d1150f4c4fbd757aa8b181038c954d95daf1d808",
+  "repository": "lean4human/L4H-20261211-032338-DE86-GraphAssociahedronDifferenceLogConcavity",
+  "reviewer_operation": "site-review-UJtfIl9RnJRBrCWQ79iyCw8eoZ6Vp5kEC1uTZdows10",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequential clauses cover the graph quantifier, weighted bond carrier and order, Möbius polynomial, associahedron face polynomial, signed difference, adjacent log-concavity and strict positivity. Page 27 already establishes palindromicity. The graph quantifier imposes no forest exclusion. The first paragraph of page 19 gives equality for path graphs, and the one-vertex path refutes strict positivity in the printed conjunction.",
+  "source_digest": "34e2eb5c85084aa4a0e6db425dc1ca29a6390d9485dbbf4c95816e1564ffbb47",
+  "target_id": "proposition"
+}
