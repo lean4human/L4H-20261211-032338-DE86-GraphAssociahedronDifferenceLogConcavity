@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032338-DE86-GraphAssociahedronDifferenceLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components. Write\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)=\\sum_{i=0}^{n-k} a_i t^i.\n$$\nConjecture 4.16 asserts that $a_i>0$ for every $0\\le i\\le n-k$ and that $a_i^2\\ge a_{i-1}a_{i+1}$ for every $1\\le i\\le n-k-1$.\n\nThe printed quantifier includes forests. Already for the single-vertex graph, $\\mu_G(t)=h_{P_G}(t)=1$, so $a_0=0$. This refutes the strict-positivity clause as printed. The zero coefficient vector satisfies the log-concavity inequalities.",
+          "title": "González D’León–Wachs Conjecture 4.16 on log-concavity of the graph associahedron difference",
+          "value": "The conjecture asks whether the coefficient vector of the difference between the two graph invariants is log-concave and strictly positive on its full index range."
+        },
+        "zh": {
+          "statement": "设 $G$ 为任意具有 $n$ 个顶点和 $k$ 个连通分量的有限简单图。记\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)=\\sum_{i=0}^{n-k} a_i t^i.\n$$\n猜想 4.16 断言，对每个 $0\\le i\\le n-k$ 都有 $a_i>0$，并且对每个 $1\\le i\\le n-k-1$ 都有 $a_i^2\\ge a_{i-1}a_{i+1}$。\n\n原文的量词包含森林。仅有一个顶点时，$\\mu_G(t)=h_{P_G}(t)=1$，故 $a_0=0$，反驳原文的严格正性断言。全零系数列满足对数凹不等式。",
+          "title": "González D’León–Wachs 猜想 4.16：图结合多面体差多项式的对数凹性",
+          "value": "该猜想询问两种图不变量的差多项式是否对数凹，并要求其整个指标范围内的系数严格为正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "Conjecture 4.16 in Section 4 on page 28. The definition of log-concavity is equation (7.5) on page 55.",
+        "path": "README.md",
+        "prior_credit": "González D’León and Wachs state the conjecture. They credit N. Avila, S. A. Carrillo and Rafael S. González D’León for the earlier nonnegativity result with equality for forests.",
+        "revision": "a54ef488b1299e08dc59a1c0733e863effef7a7b",
+        "sha256": "4b645de81a18dbbc685497bce09840384889248b33fec6d87fe7a9e97cdc754b"
+      },
+      "state": "preparing",
+      "target_digest": "81fe9f5da6b681b8c2b2e8f5214024e684e7db7a4b9d6c8ab013ed0a26d2d094"
+    }
+  }
 }
