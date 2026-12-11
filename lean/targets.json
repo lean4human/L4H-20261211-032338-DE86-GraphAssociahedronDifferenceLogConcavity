@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components. Write\n$$\nD_G(t)=(-1)^{n-k}\\mu_G(t)-h_{P_G}(t)=\\sum_{i=0}^{n-k} a_i t^i.\n$$\nConjecture 4.16 asserts that $a_i>0$ for every $0\\le i\\le n-k$ and that $a_i^2\\ge a_{i-1}a_{i+1}$ for every $1\\le i\\le n-k-1$.\n\nThe printed quantifier includes forests. Already for the single-vertex graph, $\\mu_G(t)=h_{P_G}(t)=1$, so $a_0=0$. This refutes the strict-positivity clause as printed. The zero coefficient vector satisfies the log-concavity inequalities.",
@@ -31,9 +31,9 @@
         ],
         "locator": "Conjecture 4.16 in Section 4 on page 28. The definition of log-concavity is equation (7.5) on page 55.",
         "path": "README.md",
-        "prior_credit": "González D’León and Wachs state the conjecture. They credit N. Avila, S. A. Carrillo and Rafael S. González D’León for the earlier nonnegativity result with equality for forests.",
-        "revision": "a54ef488b1299e08dc59a1c0733e863effef7a7b",
-        "sha256": "4b645de81a18dbbc685497bce09840384889248b33fec6d87fe7a9e97cdc754b"
+        "prior_credit": "González D’León and Wachs stated Conjecture 4.16 and the path-graph equality giving the singleton disproof. They credit N. Avila, S. A. Carrillo and Rafael S. González D’León for coefficientwise nonnegativity and equality for all forests.",
+        "revision": "4989f0a5b5ae7b0d77e0b285d7e64e9cb3944f30",
+        "sha256": "34e2eb5c85084aa4a0e6db425dc1ca29a6390d9485dbbf4c95816e1564ffbb47"
       },
       "state": "preparing",
       "target_digest": "81fe9f5da6b681b8c2b2e8f5214024e684e7db7a4b9d6c8ab013ed0a26d2d094"
