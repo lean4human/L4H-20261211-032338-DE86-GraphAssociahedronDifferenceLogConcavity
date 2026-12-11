@@ -24,6 +24,30 @@
           "value": "该猜想询问两种图不变量的差多项式是否对数凹，并要求其整个指标范围内的系数严格为正。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoint coefficients are tested for positivity. Dimensions zero and one have no interior index. The singleton gives zero for its sole coefficient.",
+        "correspondence": {
+          "conclusion": "Every coefficient through the common dimension must be strictly positive. Each interior coefficient squared must be at least the product of the two adjacent coefficients.",
+          "correspondence": "Relabeling finite graphs gives the Lean vertex type. The polynomial constructions and their shared degree bound agree with the cited definitions. Integer comparisons preserve both printed inequality directions.",
+          "definitions": "Section 2 defines the weighted bond order and the Möbius polynomial. Section 3.4 defines the graph associahedron and its h-polynomial. Lean computes the latter via compatible proper tubes.",
+          "hypotheses": "The graph is finite and simple, with its vertex count and connected component count. Forests and disconnected graphs satisfy the quantifier.",
+          "reviewer": "site-review-UJtfIl9RnJRBrCWQ79iyCw8eoZ6Vp5kEC1uTZdows10",
+          "scope": "The exact conjunction of Conjecture 4.16 is covered. The preceding discussion derives palindromicity. The paper’s path-graph equality gives the singleton counterexample to the strict-positivity clause.",
+          "source_statement": "Conjecture 4.16 on page 28 asserts log-concavity in the sense of equation (7.5) together with positivity of all coefficients."
+        },
+        "dependencies": "Lean uses Mathlib and finite enumeration. The weighted bond calculation follows equation (2.1). The proper-tube face indexing uses the nested-set description of the graph building set whose nestohedron is constructed in Section 3.4.",
+        "domains": "Finite simple graphs have vertex types of arbitrary finite size. Their two graph invariants are polynomials with integer coefficients.",
+        "evidence": {
+          "audit_sha256": "142bb38ff9d24e6014bc744c3c60886f43171c9bb2a275e793e5aa3e4b2c54c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "905def0535304b1ece855dc2d1150f4c4fbd757aa8b181038c954d95daf1d808"
+        },
+        "nonvacuity": "The constant coefficient is tested for every graph. A three-vertex connected graph also gives one interior comparison.",
+        "preparer": "site-publication-4989f0a5b5ae7b0d77e0b285d7e64e9cb3944f30",
+        "reviewer": "site-review-UJtfIl9RnJRBrCWQ79iyCw8eoZ6Vp5kEC1uTZdows10",
+        "source_sha256": "34e2eb5c85084aa4a0e6db425dc1ca29a6390d9485dbbf4c95816e1564ffbb47",
+        "target_digest": "81fe9f5da6b681b8c2b2e8f5214024e684e7db7a4b9d6c8ab013ed0a26d2d094"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "4989f0a5b5ae7b0d77e0b285d7e64e9cb3944f30",
         "sha256": "34e2eb5c85084aa4a0e6db425dc1ca29a6390d9485dbbf4c95816e1564ffbb47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "81fe9f5da6b681b8c2b2e8f5214024e684e7db7a4b9d6c8ab013ed0a26d2d094"
     }
   }
